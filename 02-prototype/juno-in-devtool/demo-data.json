@@ -1,0 +1,851 @@
+{
+ "risk_default": {
+  "workflow": "Risk Dashboard (Template 3)",
+  "label": "Prepared by Juno",
+  "scope": {
+   "time_range": "Nov 24–30, 2026 (default)",
+   "compared_with": "Nov 17–23, 2026 (same length, directly before (default))",
+   "products": "All (default): Dashboard Builder, Scheduled Reports, Forecasting, Data Connectors, Platform",
+   "accounts": "All (default)",
+   "accounts_in_scope": 440,
+   "notes": []
+  },
+  "sources": [
+   {
+    "source": "Product development tool",
+    "refreshed": "2026-12-01"
+   },
+   {
+    "source": "Case tasks",
+    "refreshed": "2026-12-01"
+   },
+   {
+    "source": "PM inbox",
+    "refreshed": "2026-12-01"
+   },
+   {
+    "source": "Zoom recordings portal",
+    "refreshed": "2026-11-28"
+   },
+   {
+    "source": "BI tool",
+    "refreshed": "2026-12-01"
+   },
+   {
+    "source": "CRM snapshot",
+    "refreshed": "2026-11-15"
+   }
+  ],
+  "risk_register": [
+   {
+    "id": "R-01",
+    "risk": "Okta SSO logins fail intermittently",
+    "product": "Platform",
+    "type": "Defect + Case",
+    "severity": "Critical",
+    "severity_rule": [
+     "threatens a renewal (3 affected accounts renew in Q1)",
+     "threatens a top-tier account",
+     "blocks a core workflow (Sign-in) for multiple accounts"
+    ],
+    "accounts": 4,
+    "arr": 1200000,
+    "accounts_arr": "4 / $1.2M (3 renew Q1)",
+    "account_names": [
+     "Acme Logistics",
+     "Contoso",
+     "Northwind Health",
+     "Vantage Insurance"
+    ],
+    "trend": "↑ (0 → 6 signals)",
+    "evidence": [
+     "DEF-3311",
+     "CASE-881",
+     "CASE-903",
+     "CASE-917",
+     "CASE-922",
+     "Email: IT director, Acme Logistics, Nov 26"
+    ],
+    "confidence": "High",
+    "confidence_reason": "Defect is reproduced and 4 accounts are affected.",
+    "item_state": {
+     "id": "DEF-3311",
+     "status": "In progress",
+     "priority": "P1",
+     "assignee": "Platform team",
+     "epic": "EPIC-208"
+    },
+    "alert": "Juno: critical risk label + comment on DEF-3311 (since Nov 27), EPIC-208 SSO reliability (since Nov 27)",
+    "fact": {
+     "label": "Fact",
+     "text": "Okta SSO logins fail intermittently: 4 accounts / $1.2M ARR.",
+     "sources": [
+      "DEF-3311",
+      "CASE-881",
+      "CASE-903",
+      "CASE-917",
+      "CASE-922",
+      "Email: IT director, Acme Logistics, Nov 26",
+      "CRM snapshot (ARR)"
+     ]
+    }
+   },
+   {
+    "id": "R-02",
+    "risk": "Forecasting charts render blank after release 26.11",
+    "product": "Forecasting",
+    "type": "Defect + Case + Adoption",
+    "severity": "High",
+    "severity_rule": [
+     "repeat issue across 11 accounts",
+     "usage drop >20% week over week on a key feature (Forecasting weekly active users 410 → 320 (-22% WoW, week of Nov 24–30, 2026))"
+    ],
+    "accounts": 11,
+    "arr": 610000,
+    "accounts_arr": "11 / $610K (3 renew Q1)",
+    "account_names": [
+     "Adatum Retail",
+     "Alpine Ski House",
+     "Brightline",
+     "Coho Vineyards",
+     "Fabrikam",
+     "Litware Labs",
+     "Lucerne Publishing",
+     "Proseware",
+     "Tailspin Toys",
+     "Wingtip Supply",
+     "Woodgrove Clinics"
+    ],
+    "trend": "↑ (0 → 3 signals)",
+    "evidence": [
+     "DEF-3302",
+     "CASE-930",
+     "CASE-934",
+     "BI › Forecasting › WAU [range=Nov 24–30, 2026]"
+    ],
+    "confidence": "High",
+    "confidence_reason": "Defect is reproduced and 11 accounts are affected.",
+    "item_state": {
+     "id": "DEF-3302",
+     "status": "Open",
+     "priority": "P2",
+     "assignee": "Forecasting team",
+     "epic": null
+    },
+    "alert": null,
+    "fact": {
+     "label": "Fact",
+     "text": "Forecasting charts render blank after release 26.11: 11 accounts / $610K ARR.",
+     "sources": [
+      "DEF-3302",
+      "CASE-930",
+      "CASE-934",
+      "BI › Forecasting › WAU [range=Nov 24–30, 2026]",
+      "CRM snapshot (ARR)"
+     ]
+    }
+   },
+   {
+    "id": "R-03",
+    "risk": "Snowflake connector sync times out on large tables",
+    "product": "Data Connectors",
+    "type": "Case",
+    "severity": "High",
+    "severity_rule": [
+     "repeat issue across 5 accounts"
+    ],
+    "accounts": 5,
+    "arr": 480000,
+    "accounts_arr": "5 / $480K (1 renew Q1)",
+    "account_names": [
+     "Blue Yonder Freight",
+     "Graphic Design Institute",
+     "Margie's Travel",
+     "Northwind Health",
+     "Trey Research"
+    ],
+    "trend": "↑ (3 → 7 signals)",
+    "evidence": [
+     "CASE-915",
+     "CASE-921",
+     "CASE-926",
+     "CASE-928",
+     "CASE-931",
+     "CASE-933",
+     "CASE-936"
+    ],
+    "confidence": "Medium",
+    "confidence_reason": "Several signals, one source type, root cause not confirmed.",
+    "item_state": null,
+    "alert": null,
+    "fact": {
+     "label": "Fact",
+     "text": "Snowflake connector sync times out on large tables: 5 accounts / $480K ARR.",
+     "sources": [
+      "CASE-915",
+      "CASE-921",
+      "CASE-926",
+      "CASE-928",
+      "CASE-931",
+      "CASE-933",
+      "CASE-936",
+      "CRM snapshot (ARR)"
+     ]
+    }
+   },
+   {
+    "id": "R-04",
+    "risk": "3 accounts stalled in Scheduled Reports setup (14+ days, step: Map data sources)",
+    "product": "Scheduled Reports",
+    "type": "Adoption + Case",
+    "severity": "High",
+    "severity_rule": [
+     "blocks adoption of a key feature (Scheduled Reports)",
+     "repeat issue across 3 accounts"
+    ],
+    "accounts": 3,
+    "arr": 196000,
+    "accounts_arr": "3 / $196K",
+    "account_names": [
+     "Lumen Dental Group",
+     "Orbital Retail",
+     "Pinecrest Media"
+    ],
+    "trend": "↑ (2 → 3 signals)",
+    "evidence": [
+     "BI › Scheduled Reports › Setup Funnel [status=in progress 14+ days]",
+     "CASE-929",
+     "FB-1073",
+     "FB-1127"
+    ],
+    "confidence": "High",
+    "confidence_reason": "Separate sources (bi, case, feedback, nps_comment) point the same way.",
+    "item_state": null,
+    "alert": null,
+    "stalled_accounts": [
+     {
+      "account": "Pinecrest Media",
+      "started": "2026-10-29",
+      "days_in_setup": 32
+     },
+     {
+      "account": "Orbital Retail",
+      "started": "2026-11-09",
+      "days_in_setup": 21
+     },
+     {
+      "account": "Lumen Dental Group",
+      "started": "2026-11-14",
+      "days_in_setup": 16
+     }
+    ],
+    "fact": {
+     "label": "Fact",
+     "text": "3 accounts stalled in Scheduled Reports setup (14+ days, step: Map data sources): 3 accounts / $196K ARR.",
+     "sources": [
+      "BI › Scheduled Reports › Setup Funnel [status=in progress 14+ days]",
+      "CASE-929",
+      "FB-1073",
+      "FB-1127",
+      "CRM snapshot (ARR)"
+     ]
+    }
+   },
+   {
+    "id": "R-05",
+    "risk": "Scheduled Reports email delayed up to 2 hrs in EU region",
+    "product": "Scheduled Reports",
+    "type": "Defect + Case",
+    "severity": "Medium",
+    "severity_rule": [
+     "workaround exists but adds friction"
+    ],
+    "accounts": 2,
+    "arr": 150000,
+    "accounts_arr": "2 / $150K",
+    "account_names": [
+     "Fourth Coffee",
+     "Nordwind Bank"
+    ],
+    "trend": "→",
+    "evidence": [
+     "DEF-3295",
+     "CASE-919"
+    ],
+    "confidence": "High",
+    "confidence_reason": "Defect is reproduced and 2 accounts are affected.",
+    "item_state": {
+     "id": "DEF-3295",
+     "status": "In sprint",
+     "priority": "P3",
+     "assignee": "Platform team",
+     "epic": null
+    },
+    "alert": null,
+    "fact": {
+     "label": "Fact",
+     "text": "Scheduled Reports email delayed up to 2 hrs in EU region: 2 accounts / $150K ARR.",
+     "sources": [
+      "DEF-3295",
+      "CASE-919",
+      "CRM snapshot (ARR)"
+     ]
+    }
+   },
+   {
+    "id": "R-06",
+    "risk": "Dashboard filter labels truncate in German locale",
+    "product": "Dashboard Builder",
+    "type": "Defect",
+    "severity": "Low",
+    "severity_rule": [
+     "cosmetic"
+    ],
+    "accounts": 1,
+    "arr": 40000,
+    "accounts_arr": "1 / $40K",
+    "account_names": [
+     "Bergmann Analytik"
+    ],
+    "trend": "→",
+    "evidence": [
+     "DEF-3288"
+    ],
+    "confidence": "High",
+    "confidence_reason": "Defect is reproduced.",
+    "item_state": {
+     "id": "DEF-3288",
+     "status": "Backlog",
+     "priority": "P4",
+     "assignee": "Dashboard team",
+     "epic": null
+    },
+    "alert": null,
+    "fact": {
+     "label": "Fact",
+     "text": "Dashboard filter labels truncate in German locale: 1 accounts / $40K ARR.",
+     "sources": [
+      "DEF-3288",
+      "CRM snapshot (ARR)"
+     ]
+    }
+   }
+  ],
+  "changes_since_previous_period": {
+   "New": [
+    "R-01 Okta SSO logins fail intermittently",
+    "R-02 Forecasting charts render blank after release 26.11"
+   ],
+   "Escalated": [
+    "R-03 Snowflake connector sync times out on large tables: Medium → High"
+   ],
+   "Downgraded": [],
+   "Resolved": [
+    "Scheduled Reports PDF shows wrong timezone (Medium in Nov 17–23, 2026), fixed in DEF-3240 (released Nov 25)"
+   ]
+  },
+  "watchlist": [
+   {
+    "label": "Fact",
+    "text": "Dashboard load time: p95 rose from 3.1s to 3.8s over 3 weeks. No customer cases yet.",
+    "sources": [
+     "BI › Performance [metric=p95 load time]"
+    ]
+   },
+   {
+    "label": "Fact",
+    "text": "Feedback portal: 2 new item(s) on Data Connectors permission errors (FB-1072, FB-1074). Below the 3-signal threshold.",
+    "sources": [
+     "FB-1072",
+     "FB-1074"
+    ]
+   }
+  ],
+  "data_gaps": [
+   "Zoom recordings portal: last refreshed Nov 28, so it misses 2 day(s) of the range (Nov 29–30, 2026).",
+   "ARR figures come from the CRM snapshot dated Nov 15.",
+   "Rubric terms are still [PM TO CONFIRM] in the skill file. This prototype applied: renewal window = renews next quarter (Jan 1 - Mar 31, 2027)."
+  ],
+  "sources_appendix": [
+   "BI › Forecasting › WAU [range=Nov 24–30, 2026]",
+   "BI › Performance [metric=p95 load time]",
+   "BI › Scheduled Reports › Setup Funnel [status=in progress 14+ days]",
+   "CASE-881",
+   "CASE-903",
+   "CASE-915",
+   "CASE-917",
+   "CASE-919",
+   "CASE-921",
+   "CASE-922",
+   "CASE-926",
+   "CASE-928",
+   "CASE-929",
+   "CASE-930",
+   "CASE-931",
+   "CASE-933",
+   "CASE-934",
+   "CASE-936",
+   "DEF-3288",
+   "DEF-3295",
+   "DEF-3302",
+   "DEF-3311",
+   "Email: IT director, Acme Logistics, Nov 26",
+   "FB-1072",
+   "FB-1073",
+   "FB-1074",
+   "FB-1127"
+  ],
+  "for_claude": "Write the dashboard in Template 3 order. Keep severity, accounts/ARR, trend, evidence and confidence exactly as given. Write the TL;DR (top 3 risks), a suggested owner and a 'Recommended action (PM decision)' for each risk, and Decisions for the PM. Juno is read-only here: it never changes status, priority or assignee."
+ },
+ "dive": {
+  "R-01": {
+   "issue": "sso-login",
+   "accounts": [
+    {
+     "name": "Acme Logistics",
+     "tier": "Enterprise",
+     "region": "NA",
+     "arr": 420000,
+     "renewal": "2027-06-30"
+    },
+    {
+     "name": "Contoso",
+     "tier": "Enterprise",
+     "region": "EMEA",
+     "arr": 310000,
+     "renewal": "2027-02-15"
+    },
+    {
+     "name": "Northwind Health",
+     "tier": "Enterprise",
+     "region": "NA",
+     "arr": 260000,
+     "renewal": "2027-03-31"
+    },
+    {
+     "name": "Vantage Insurance",
+     "tier": "Enterprise",
+     "region": "NA",
+     "arr": 210000,
+     "renewal": "2027-01-20"
+    }
+   ],
+   "cases_by_day": [
+    {
+     "day": "2026-11-17",
+     "n": 0
+    },
+    {
+     "day": "2026-11-18",
+     "n": 0
+    },
+    {
+     "day": "2026-11-19",
+     "n": 0
+    },
+    {
+     "day": "2026-11-20",
+     "n": 0
+    },
+    {
+     "day": "2026-11-21",
+     "n": 0
+    },
+    {
+     "day": "2026-11-22",
+     "n": 0
+    },
+    {
+     "day": "2026-11-23",
+     "n": 0
+    },
+    {
+     "day": "2026-11-24",
+     "n": 1
+    },
+    {
+     "day": "2026-11-25",
+     "n": 1
+    },
+    {
+     "day": "2026-11-26",
+     "n": 1
+    },
+    {
+     "day": "2026-11-27",
+     "n": 1
+    },
+    {
+     "day": "2026-11-28",
+     "n": 0
+    },
+    {
+     "day": "2026-11-29",
+     "n": 0
+    },
+    {
+     "day": "2026-11-30",
+     "n": 0
+    }
+   ]
+  },
+  "R-02": {
+   "issue": "forecast-blank",
+   "accounts": [
+    {
+     "name": "Adatum Retail",
+     "tier": "Growth",
+     "region": "APAC",
+     "arr": 49000,
+     "renewal": "2027-03-31"
+    },
+    {
+     "name": "Alpine Ski House",
+     "tier": "Starter",
+     "region": "EMEA",
+     "arr": 25000,
+     "renewal": "2027-01-31"
+    },
+    {
+     "name": "Brightline",
+     "tier": "Growth",
+     "region": "NA",
+     "arr": 95000,
+     "renewal": "2027-05-31"
+    },
+    {
+     "name": "Coho Vineyards",
+     "tier": "Starter",
+     "region": "NA",
+     "arr": 32000,
+     "renewal": "2027-02-28"
+    },
+    {
+     "name": "Fabrikam",
+     "tier": "Growth",
+     "region": "EMEA",
+     "arr": 88000,
+     "renewal": "2027-04-30"
+    },
+    {
+     "name": "Litware Labs",
+     "tier": "Growth",
+     "region": "NA",
+     "arr": 58000,
+     "renewal": "2027-10-31"
+    },
+    {
+     "name": "Lucerne Publishing",
+     "tier": "Growth",
+     "region": "EMEA",
+     "arr": 45000,
+     "renewal": "2027-09-30"
+    },
+    {
+     "name": "Proseware",
+     "tier": "Growth",
+     "region": "EMEA",
+     "arr": 52000,
+     "renewal": "2027-06-30"
+    },
+    {
+     "name": "Tailspin Toys",
+     "tier": "Growth",
+     "region": "NA",
+     "arr": 72000,
+     "renewal": "2027-08-31"
+    },
+    {
+     "name": "Wingtip Supply",
+     "tier": "Growth",
+     "region": "APAC",
+     "arr": 64000,
+     "renewal": "2027-07-31"
+    },
+    {
+     "name": "Woodgrove Clinics",
+     "tier": "Starter",
+     "region": "NA",
+     "arr": 30000,
+     "renewal": "2027-05-31"
+    }
+   ],
+   "cases_by_day": [
+    {
+     "day": "2026-11-17",
+     "n": 0
+    },
+    {
+     "day": "2026-11-18",
+     "n": 0
+    },
+    {
+     "day": "2026-11-19",
+     "n": 0
+    },
+    {
+     "day": "2026-11-20",
+     "n": 0
+    },
+    {
+     "day": "2026-11-21",
+     "n": 0
+    },
+    {
+     "day": "2026-11-22",
+     "n": 0
+    },
+    {
+     "day": "2026-11-23",
+     "n": 0
+    },
+    {
+     "day": "2026-11-24",
+     "n": 0
+    },
+    {
+     "day": "2026-11-25",
+     "n": 0
+    },
+    {
+     "day": "2026-11-26",
+     "n": 1
+    },
+    {
+     "day": "2026-11-27",
+     "n": 0
+    },
+    {
+     "day": "2026-11-28",
+     "n": 1
+    },
+    {
+     "day": "2026-11-29",
+     "n": 0
+    },
+    {
+     "day": "2026-11-30",
+     "n": 0
+    }
+   ]
+  },
+  "R-03": {
+   "issue": "snowflake-timeout",
+   "accounts": [
+    {
+     "name": "Blue Yonder Freight",
+     "tier": "Growth",
+     "region": "NA",
+     "arr": 60000,
+     "renewal": "2027-08-31"
+    },
+    {
+     "name": "Graphic Design Institute",
+     "tier": "Starter",
+     "region": "NA",
+     "arr": 30000,
+     "renewal": "2027-06-30"
+    },
+    {
+     "name": "Margie's Travel",
+     "tier": "Growth",
+     "region": "NA",
+     "arr": 85000,
+     "renewal": "2027-04-30"
+    },
+    {
+     "name": "Northwind Health",
+     "tier": "Enterprise",
+     "region": "NA",
+     "arr": 260000,
+     "renewal": "2027-03-31"
+    },
+    {
+     "name": "Trey Research",
+     "tier": "Growth",
+     "region": "APAC",
+     "arr": 45000,
+     "renewal": "2027-11-30"
+    }
+   ],
+   "cases_by_day": [
+    {
+     "day": "2026-11-17",
+     "n": 0
+    },
+    {
+     "day": "2026-11-18",
+     "n": 1
+    },
+    {
+     "day": "2026-11-19",
+     "n": 0
+    },
+    {
+     "day": "2026-11-20",
+     "n": 1
+    },
+    {
+     "day": "2026-11-21",
+     "n": 0
+    },
+    {
+     "day": "2026-11-22",
+     "n": 1
+    },
+    {
+     "day": "2026-11-23",
+     "n": 0
+    },
+    {
+     "day": "2026-11-24",
+     "n": 1
+    },
+    {
+     "day": "2026-11-25",
+     "n": 1
+    },
+    {
+     "day": "2026-11-26",
+     "n": 1
+    },
+    {
+     "day": "2026-11-27",
+     "n": 1
+    },
+    {
+     "day": "2026-11-28",
+     "n": 1
+    },
+    {
+     "day": "2026-11-29",
+     "n": 1
+    },
+    {
+     "day": "2026-11-30",
+     "n": 1
+    }
+   ]
+  }
+ },
+ "forecasting_wau": {
+  "view": "Custom view (Insights data, PM-defined scope)",
+  "label": "Prepared by Juno",
+  "metric": "weekly_active_users",
+  "metric_definition": "Users active in a 7-day window",
+  "scope": {
+   "time_range": "Oct 6–Nov 30, 2026",
+   "compared_with": "No comparison: there is no data for an equal period before this range.",
+   "products": "Forecasting",
+   "accounts": "All (default)",
+   "accounts_in_scope": 440,
+   "notes": []
+  },
+  "breakdown": null,
+  "interval": "week",
+  "rows": [
+   {
+    "product": "Forecasting",
+    "segment": "All in scope",
+    "week": "Oct 6–12, 2026",
+    "week_end": "2026-10-12",
+    "value": 402,
+    "sample_size": 440,
+    "source": "BI › Forecasting › WAU"
+   },
+   {
+    "product": "Forecasting",
+    "segment": "All in scope",
+    "week": "Oct 13–19, 2026",
+    "week_end": "2026-10-19",
+    "value": 396,
+    "sample_size": 440,
+    "source": "BI › Forecasting › WAU"
+   },
+   {
+    "product": "Forecasting",
+    "segment": "All in scope",
+    "week": "Oct 20–26, 2026",
+    "week_end": "2026-10-26",
+    "value": 401,
+    "sample_size": 440,
+    "source": "BI › Forecasting › WAU"
+   },
+   {
+    "product": "Forecasting",
+    "segment": "All in scope",
+    "week": "Oct 27–Nov 2, 2026",
+    "week_end": "2026-11-02",
+    "value": 407,
+    "sample_size": 440,
+    "source": "BI › Forecasting › WAU"
+   },
+   {
+    "product": "Forecasting",
+    "segment": "All in scope",
+    "week": "Nov 3–9, 2026",
+    "week_end": "2026-11-09",
+    "value": 399,
+    "sample_size": 440,
+    "source": "BI › Forecasting › WAU"
+   },
+   {
+    "product": "Forecasting",
+    "segment": "All in scope",
+    "week": "Nov 10–16, 2026",
+    "week_end": "2026-11-16",
+    "value": 404,
+    "sample_size": 440,
+    "source": "BI › Forecasting › WAU"
+   },
+   {
+    "product": "Forecasting",
+    "segment": "All in scope",
+    "week": "Nov 17–23, 2026",
+    "week_end": "2026-11-23",
+    "value": 410,
+    "sample_size": 440,
+    "source": "BI › Forecasting › WAU"
+   },
+   {
+    "product": "Forecasting",
+    "segment": "All in scope",
+    "week": "Nov 24–30, 2026",
+    "week_end": "2026-11-30",
+    "value": 320,
+    "sample_size": 440,
+    "source": "BI › Forecasting › WAU"
+   }
+  ],
+  "data_gaps": [],
+  "for_claude": "Each row is a Fact; keep its source next to it when you chart or quote it. State the time window, comparison and sample size with every number. Label any reading of the chart as Inference."
+ },
+ "q1_slot": {
+  "export_signals": 13,
+  "export_accounts": 9,
+  "export_sources": [
+   "FB-1043",
+   "FB-1045",
+   "FB-1118",
+   "FB-1050",
+   "FB-1053",
+   "FB-1059",
+   "Zoom: Acme Logistics QBR, Nov 12, 00:14:32",
+   "FB-1061",
+   "FB-1062",
+   "FB-1064",
+   "FB-1066",
+   "FB-1069",
+   "FB-1070"
+  ],
+  "export_quote": {
+   "text": "We still screenshot the report and paste it into slides.",
+   "verbatim": true,
+   "cite": "Zoom: Acme Logistics QBR, Nov 12, 00:14:32",
+   "account": "Acme Logistics"
+  },
+  "sr_active": 198,
+  "sr_target": 200,
+  "sr_source": "BI › Adoption › Feature Summary [feature=Scheduled Reports; range=Nov 1–30, 2026]"
+ }
+}
