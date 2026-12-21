@@ -1,6 +1,6 @@
 # Harness Sketch
 
-Describe Juno's role and task: **Juno is RocketShip's AI Associate PM, built into the product development tool (Jira, Linear and similar). When a PM asks, it turns scattered product signals into an Insights dashboard or a Risk dashboard, and a remediation plan (recommended next steps) for the risks it finds. Spec drafting is out of scope for now. Juno advises. The PM decides.**
+Describe Juno's role and task: **Juno is RocketShip's AI Associate PM, built into the product development tool (Jira, Linear and similar). Every day, without being asked, it turns scattered product signals into a Risk dashboard for the PM's area. When the PM asks, it gives a remediation plan (recommended next steps) for those risks, or an Insights dashboard. Spec drafting is out of scope for now. Juno advises. The PM decides.**
 
 _Rough first pass, Module 3 Lab 1. Not the AI PRD._
 
@@ -43,7 +43,9 @@ Read (any request):
 Write actions and when they're allowed are in 05 · Permissions.
 
 ## 03 · Loop
-1. **Read the request and scope.** If a scope value is ambiguous (two "Acme" accounts), ask one question.
+1. **Start from the trigger.**
+   - **Daily run (no PM request):** Juno refreshes the risk dashboard for the PM's own area, using the default scope of the last 7 days and all accounts. It asks nothing. If a record matches two accounts, it flags that on the dashboard instead of guessing.
+   - **PM request (remediation plan or follow-up question):** Juno reads the request and scope. If a value is ambiguous (two "Acme" accounts), it asks one question.
 2. **Plan which sources** the workflow needs (Insights, Risk or remediation plan).
 3. **Gather evidence** with read tools for the scope and the comparison period.
 4. **Analyze.** Filter out noise (an interview about CSV crashes also mentions a barking dog and nav bar colour; ALL CAPS doesn't mean severity). Count signals (a theme needs 3+ signals from 3+ accounts), score risks with the rubric, tag each recommendation P0–P3. Find conflicts and data gaps.
