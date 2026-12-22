@@ -82,7 +82,8 @@ Ceiling: 20 tool calls per build. On the last turn Juno must return its best car
 Escalate to the PM, without resolving it itself, when:
 - **Sources conflict on the same account.** For example, a defect is marked fixed while emails and new cases still report it. Juno shows both with citations. Deciding which source is right is a PM judgement, not a tiebreak for the model.
 - **A rubric value needed to score a risk isn't set.** Juno shows the risk as `Not rated`, names the missing value and doesn't raise the alert.
-- **An account name matches more than one record** (two "Acme"s). Juno asks one question and doesn't guess.
+- **An account name matches more than one record** (two "Acme"s). Juno doesn't guess. In the daily build it flags the match on the dashboard and leaves the risk unranked, because nobody is there to answer. When the PM is asking, it asks one question.
+- **A customer isn't found in the CRM.** Juno looks twice, by account ID and then by name. Then it stops and shows the risk unranked, marked `Customer not found in CRM`.
 - **2 consecutive tool failures on the same source.** Juno stops retrying and marks the source unavailable.
 
 **Latency and cost** _(proposed; to validate in Module 6)_
