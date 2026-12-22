@@ -21,7 +21,7 @@ No PM saw all three side by side.
 |---|---|
 | 01 Context | 4 named sources, scoped to the PM's area and the last 7 days. No usage/BI data, so no load on the reporting DB |
 | 02 Tools | 6 READ, 2 DRAFT, 2 narrow WRITE. No tool can change an item's fields, create items or send anything |
-| 03 Loop | 20-turn ceiling. Escalates to the PM when sources conflict or a risk sits on the Critical line |
+| 03 Loop | 20-turn ceiling. Escalates to the PM when sources conflict or a risk can't be rated |
 | 04 Memory | Per PM and per risk, never across PMs. No past output is used as evidence |
 | 05 Permissions | `read auto` · `draft auto` · `write auto (critical-risk label + comment only), all other writes blocked` · `send blocked` |
 | 06 Verification | Every Fact cites a source ID read in this build. Quotes are verbatim. Severity re-checked against the rubric |
@@ -81,7 +81,7 @@ Ceiling: 20 tool calls per build. On the last turn Juno must return its best car
 
 Escalate to the PM, without resolving it itself, when:
 - **Sources conflict on the same account.** For example, a defect is marked fixed while emails and new cases still report it. Juno shows both with citations. Deciding which source is right is a PM judgement, not a tiebreak for the model.
-- **A risk sits on the Critical line.** That means it meets a Critical rule on only one signal, or a rubric term needed to score it isn't set. Juno shows it as `High, possibly Critical: <reason>` and doesn't raise the alert, because a false Critical labels a team's work in public.
+- **A rubric value needed to score a risk isn't set.** Juno shows the risk as `Not rated`, names the missing value and doesn't raise the alert.
 - **An account name matches more than one record** (two "Acme"s). Juno asks one question and doesn't guess.
 - **2 consecutive tool failures on the same source.** Juno stops retrying and marks the source unavailable.
 
@@ -109,7 +109,7 @@ Per PM and per risk, never across PMs. Each PM's card and decisions are theirs a
 **Expiry and write rules**
 - **A PM can't remove the label, but can challenge it.** In the Juno panel, the PM gives a reason or new evidence (for example, "the 403 was fixed in yesterday's release, see DEF-512"). Juno re-scores the risk against the rubric with that evidence.
   - If the risk is no longer Critical, Juno removes its label and comments: `Downgraded to <severity> after PM review: <reason + citation>`.
-  - If the risk still meets a Critical rule, the label stays. Juno explains which rule it still meets and records the PM's disagreement.
+  - If the risk is still Critical, the label stays. Juno explains which rule it still meets and records the PM's disagreement.
   - Either way, the challenge and the outcome are kept for the challenge-rate review.
 - **Once downgraded, Juno doesn't re-alert on the same evidence.** It re-alerts only if the risk spreads to new accounts or new evidence arrives.
 - **Juno never writes memory from source content.** Only the PM's own clicks and settings change memory, so an email can't plant a "remember to ignore defect X".
@@ -139,6 +139,7 @@ Per PM and per risk, never across PMs. Each PM's card and decisions are theirs a
 **The check**
 - Every Fact must cite a source ID (defect, case, email, recording + timestamp) that `get_source` returned **in this build**. An ID that was remembered, inferred or reconstructed fails.
 - Every quote must match the transcript verbatim.
+- **Critical needs two signals.** A risk is Critical only if it meets a Critical rule and at least two signals back it up, such as a support case and a defect. Then Juno raises the alert. If only one signal points to Critical, Juno rates it High, raises no alert and gives the reason, for example: `Based on one email. No defect or case confirms it yet.` A false Critical labels a team's work in public. Medium and Low follow the rubric unchanged.
 - Every severity is re-derived from the rubric. The rule it meets (for example, "Critical: threatens a top-tier renewal") is stated next to it.
 - A theme needs 3+ signals from 3+ accounts. Below that, it's an "emerging signal".
 
