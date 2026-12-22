@@ -31,7 +31,7 @@ No PM saw all three side by side.
 **Required sources, and exclusions**
 
 Sources (all scoped to the PM's area, the last 7 days, and the 7 days before for comparison):
-- **Defects** in the product development tool, with their linked accounts and parent epics. Pulled live at build time.
+- **Customer-reported defects** in the product development tool, with their linked accounts and parent epics. Pulled live at build time.
 - **Support case tasks** linked to those accounts or products.
 - **Customer emails and Zoom transcripts** from the PM's own inbox and the recordings portal, only where they mention an account in scope.
 - **CRM snapshot fields:** tier, ARR, renewal date. Nothing else from the CRM.
@@ -39,6 +39,7 @@ Sources (all scoped to the PM's area, the last 7 days, and the 7 days before for
 Plus the skill file, the rubric terms (high ARR $50K+, top-tier = Enterprise, core workflows = sign-in, dashboards and scheduled reports) and the P0–P3 priority framework.
 
 Excluded:
+- **Defects raised by engineering.** Juno tracks defects customers have reported, because those are the ones that can put a renewal at risk.
 - **Usage and BI data.** Out of scope in V1, matching the prototype. It also keeps Juno off the reporting DB, which can't take new read load until it's sharded in Q4 (eng capacity note). So the rubric's usage-drop rule doesn't apply in V1, and risks come from defects, cases and customer conversations only.
 - **Other PMs' inboxes, and any account the PM can't see in the tool.** Juno inherits the PM's access because no new permission model can be reviewed this quarter.
 - **Rep call notes and pipeline stage.** They contain promises that may not be true (Slack alerts and TikTok integration "told" to Acme Corp). Scoring a risk on an unverified sales claim would put a rep's guess on a PM's screen as a cited Fact.
@@ -54,7 +55,7 @@ Excluded:
 ## 02 Tools · System Capabilities
 
 **The verb list**
-- `read_defects(scope, range)`: READ
+- `read_defects(scope, range)`: READ, customer-reported defects only
 - `read_cases(scope, range)`: READ
 - `read_mail(pm_id, accounts, range)`: READ
 - `read_transcript(recording_id)`: READ

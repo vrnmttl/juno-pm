@@ -4,7 +4,7 @@ _Module 4 deliverable. Matches the AI PRD (03-harness-prd/prd.md)._
 
 ## What Juno Is Doing
 
-Every day, without being asked, Juno turns scattered product signals (defects, case tasks, customer emails and Zoom meetings) into a Risk Insights dashboard for the PM's area. When the PM asks, it recommends a remediation plan. Juno advises. The PM decides.
+Every day, without being asked, Juno turns scattered product signals (customer-reported defects, case tasks, customer emails and Zoom meetings) into a Risk Insights dashboard for the PM's area. When the PM asks, it recommends a remediation plan. Juno advises. The PM decides.
 
 ## Four Levers
 
@@ -20,7 +20,7 @@ Every result carries its source ID, so Juno can cite every claim. "Nothing found
 
 | Tool | Hands back | Nothing found | Failed |
 |---|---|---|---|
-| Product dev tool: read epics, stories, defects | Defects with ID, title, status, linked customers and parent epic | `0 defects found for this period` | `Defects could not be fetched` |
+| Product dev tool: read epics, stories, defects | Customer-reported defects with ID, title, status, linked customers and parent epic. Defects raised by engineering are left out | `0 customer-reported defects found for this period` | `Defects could not be fetched` |
 | Product dev tool: show the dashboard | Every Critical risk listed inside the tool, then the next highest until there are at least 3 risks, and a notification that the dashboard is updated | `No risks found for this period`, listing the sources checked | `Dashboard update failed`, with the time of the last good update |
 | Case tasks (support/CS) | Case tasks with ID, customer, status and date | `0 case tasks found for this period` | `Case tasks could not be fetched` |
 | PM's email inbox and Zoom recordings portal | Defects customers mention: customer name, summary (max 200 words), exact quote, and email ID or recording ID + timestamp | `No defects mentioned in emails or meetings` | `Emails could not be fetched` or `Zoom notes could not be fetched` |
@@ -56,7 +56,7 @@ The PM knows about every serious customer risk early enough to act on it.
 **Access Control:**
 
 Read only:
-- Epics, stories and defects in the PM's area
+- Epics, stories and customer-reported defects in the PM's area. Defects raised by engineering are out of scope.
 - Case tasks
 - The targeted PM's own email inbox
 - Meeting notes and transcripts from the targeted PM's own Zoom account
