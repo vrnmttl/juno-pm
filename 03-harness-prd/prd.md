@@ -13,7 +13,7 @@ _Module 3. Built from the harness sketch (03-harness-prd/harness-sketch.md), the
 
 No PM saw all three side by side.
 
-**Juno**, RocketShip's AI Associate PM, puts the PM's top risks on their My work screen each morning, ranked by severity and ARR, with every claim cited. When the PM asks, it recommends next steps (a remediation plan). It advises, and the PM decides. Juno does this inside limits a human set on purpose, and defends every call it makes.
+**Juno**, RocketShip's AI Associate PM, puts the PM's top risks (every Critical risk, then the next highest until there are at least 3) on their My work screen each morning, ranked by severity and ARR, with every claim cited. When the PM asks, it recommends next steps (a remediation plan). It advises, and the PM decides. Juno does this inside limits a human set on purpose, and defends every call it makes.
 
 ## The harness
 
@@ -60,7 +60,7 @@ Excluded:
 - `read_transcript(recording_id)`: READ
 - `read_crm_snapshot(account_ids)`: READ
 - `get_source(source_id)`: READ, re-fetches one item for verification
-- `render_risk_card(pm_id, risks, scope, gaps)`: DRAFT, visible to that PM only
+- `render_risk_card(pm_id, risks, scope, gaps)`: DRAFT, visible to that PM only. Covers every Critical risk, then the next highest until there are at least 3, so a fourth Critical risk is never hidden
 - `render_remediation_plan(risk_id, steps, citations)`: DRAFT, in the Juno panel
 - `add_critical_alert(item_id, comment)`: WRITE, adds the `Juno: critical risk` label and one cited comment
 - `remove_own_alert(item_id, reason)`: WRITE, removes only Juno's label and adds a one-line note. Called when a risk drops below Critical, or when a PM's challenge changes the rubric outcome

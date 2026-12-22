@@ -21,7 +21,7 @@ Every result carries its source ID, so Juno can cite every claim. "Nothing found
 | Tool | Hands back | Nothing found | Failed |
 |---|---|---|---|
 | Product dev tool: read epics, stories, defects | Defects with ID, title, status, linked customers and parent epic | `0 defects found for this period` | `Defects could not be fetched` |
-| Product dev tool: show the dashboard | The top 3 risks listed inside the tool, and a notification that the dashboard is updated | `No risks found for this period`, listing the sources checked | `Dashboard update failed`, with the time of the last good update |
+| Product dev tool: show the dashboard | Every Critical risk listed inside the tool, then the next highest until there are at least 3 risks, and a notification that the dashboard is updated | `No risks found for this period`, listing the sources checked | `Dashboard update failed`, with the time of the last good update |
 | Case tasks (support/CS) | Case tasks with ID, customer, status and date | `0 case tasks found for this period` | `Case tasks could not be fetched` |
 | PM's email inbox and Zoom recordings portal | Defects customers mention: customer name, summary (max 200 words), exact quote, and email ID or recording ID + timestamp | `No defects mentioned in emails or meetings` | `Emails could not be fetched` or `Zoom notes could not be fetched` |
 | CRM snapshot | Tier, ARR and renewal date for each customer requested, with the account ID and snapshot date | `Customer not found in CRM` | `CRM unreachable` |
@@ -47,7 +47,7 @@ The PM knows about every serious customer risk early enough to act on it.
 
 **Agency Permission:**
 
-- **On its own:** build the dashboard with the top 3 risks, notify the PM, and add the `Juno: critical risk` label with one cited comment to an item that reaches Critical.
+- **On its own:** build the dashboard (every Critical risk, then the next highest until there are at least 3), notify the PM, and add the `Juno: critical risk` label with one cited comment to an item that reaches Critical.
 - **When the PM asks:** recommend remediation actions.
 - **Never:** take a remediation action, change status, priority or assignee, create items, or message customers or shared channels.
 
