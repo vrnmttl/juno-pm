@@ -57,7 +57,7 @@ Write actions and when they're allowed are in 05 · Permissions.
    - **"Plan remediation with Juno"** opens Juno full window with recommended next steps. The PM can ask follow-ups ("Ask Juno about these risks…") and record a decision, which Juno only notes and never acts on.
    - Stop. The PM decides what happens next.
 
-Trigger: risk insights build on their own for the PM's area (default scope) and show on the dashboard. Remediation plans and other questions run when the PM asks. The critical-risk alert still fires when a risk first reaches Critical. _Note: this differs from the skill file's on-demand-only rule._
+Trigger: risk insights build on their own for the PM's area (default scope) and show on the dashboard. Remediation plans and other questions run when the PM asks. The critical-risk alert still fires when a risk first reaches Critical.
 
 ## 04 · Memory
 - **Within a request:** the scope and follow-ups. A custom slice keeps the last scope until the PM changes it.
